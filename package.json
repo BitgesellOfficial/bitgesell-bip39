@@ -1,7 +1,7 @@
 {
   "name": "bitgesell-bip39",
   "version": "0.1.0",
-  "description": "Bitcoin BIP39: Mnemonic code for generating deterministic keys",
+  "description": "Bitgesell BIP39: Mnemonic code for generating deterministic keys",
   "main": "src/index.js",
   "types": "./types/index.d.ts",
   "scripts": {
@@ -21,7 +21,7 @@
   
   "repository": {
     "type": "git",
-    "url": "https://github.com/naftalimurgor/bitgesell-bip39.git"
+    "url": "https://github.com/BitgesellOfficial/bitgesell-bip39.git"
   },
   "license": "ISC",
   "files": [
