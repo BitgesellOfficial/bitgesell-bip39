@@ -20,7 +20,7 @@ However, there should be other checks in place, such as checking to make sure th
  For example, if we want to exclude all wordlists besides chinese_simplified, you could build using the browserify command below.
 
  ```bash
-$ browserify -r bip39 -s bip39 \
+$ browserify -r bitgesell-bip39 -s bip39 \
   --exclude=./wordlists/english.json \
   --exclude=./wordlists/japanese.json \
   --exclude=./wordlists/spanish.json \
@@ -141,4 +141,4 @@ bip39.mnemonicToEntropy(mnemonic)
 MIT
 
 Similar work:
-This is a fork of [bip39](https://github.com/bitcoinjs/bip39) by BitcoinJs.
+This is a fork of [bip39](https://github.com/bitcoinjs/bip39) by BitcoinJS.
