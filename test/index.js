@@ -90,6 +90,22 @@ test('invalid entropy', function (t) {
   }, /^TypeError: Invalid entropy$/, 'throws for entropy that is larger than 1024')
 })
 
+test('invalid entropy hex string', function (t) {
+  t.plan(3)
+
+  t.throws(function () {
+    bip39.entropyToMnemonic('000000000000000000000000000000000')
+  }, /^TypeError: Invalid entropy$/, 'throws for odd-length hex strings')
+
+  t.throws(function () {
+    bip39.entropyToMnemonic('0000000000000000000000000000000z')
+  }, /^TypeError: Invalid entropy$/, 'throws for non-hex characters')
+
+  t.throws(function () {
+    bip39.entropyToMnemonic('')
+  }, /^TypeError: Invalid entropy$/, 'throws for empty hex strings')
+})
+
 test('UTF8 passwords', function (t) {
   t.plan(vectors.japanese.length * 2)
 
