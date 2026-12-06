@@ -9,12 +9,26 @@ let DEFAULT_WORDLIST: string[] | undefined = _DEFAULT_WORDLIST;
 const INVALID_MNEMONIC = 'Invalid mnemonic';
 const INVALID_ENTROPY = 'Invalid entropy';
 const INVALID_CHECKSUM = 'Invalid mnemonic checksum';
+const INVALID_WORDLIST = 'Invalid wordlist';
 const WORDLIST_REQUIRED =
   'A wordlist is required but a default could not be found.\n' +
   'Please pass a 2048 word array explicitly.';
 
 function normalize(str?: string): string {
   return (str || '').normalize('NFKD');
+}
+
+function validateWordlist(wordlist: string[]): void {
+  if (
+    !Array.isArray(wordlist) ||
+    wordlist.length !== 2048 ||
+    new Set(wordlist).size !== 2048 ||
+    wordlist.some(
+      (word: string): boolean => typeof word !== 'string' || word.length === 0,
+    )
+  ) {
+    throw new TypeError(INVALID_WORDLIST);
+  }
 }
 
 function lpad(str: string, padString: string, length: number): string {
@@ -84,6 +98,7 @@ export function mnemonicToEntropy(
   if (!wordlist) {
     throw new Error(WORDLIST_REQUIRED);
   }
+  validateWordlist(wordlist);
 
   const words = normalize(mnemonic).split(' ');
   if (words.length % 3 !== 0) {
@@ -141,6 +156,7 @@ export function entropyToMnemonic(
   if (!wordlist) {
     throw new Error(WORDLIST_REQUIRED);
   }
+  validateWordlist(wordlist);
 
   // 128 <= ENT <= 256
   if (entropy.length < 16) {

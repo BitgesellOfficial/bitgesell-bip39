@@ -74,6 +74,29 @@ test('setDefaultWordlist throws on unknown wordlist', function (t) {
   t.assert(false)
 })
 
+test('rejects malformed custom wordlists before producing ambiguous mnemonics', function (t) {
+  t.plan(4)
+  const valid = bip39.wordlists.EN
+  const short = valid.slice(0, 2047)
+  const duplicate = valid.slice()
+  duplicate[2047] = duplicate[0]
+  const entropy = '00000000000000000000000000000000'
+  const validPhrase = bip39.entropyToMnemonic(entropy, valid)
+
+  t.throws(function () {
+    bip39.entropyToMnemonic(entropy, short)
+  }, /^TypeError: Invalid wordlist$/, 'does not emit undefined words with a short wordlist')
+  t.throws(function () {
+    bip39.entropyToMnemonic(entropy, duplicate)
+  }, /^TypeError: Invalid wordlist$/, 'does not emit ambiguous mnemonic words')
+  t.throws(function () {
+    bip39.mnemonicToEntropy(validPhrase, short)
+  }, /^TypeError: Invalid wordlist$/, 'does not decode with a truncated wordlist')
+  t.throws(function () {
+    bip39.mnemonicToEntropy(validPhrase, duplicate)
+  }, /^TypeError: Invalid wordlist$/, 'does not decode with duplicate words')
+})
+
 test('invalid entropy', function (t) {
   t.plan(3)
 
